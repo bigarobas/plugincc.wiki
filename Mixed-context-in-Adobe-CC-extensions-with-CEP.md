@@ -1,4 +1,3 @@
-# Introduction
 If you're reading this, it probably means either that you've already made Adobe CC extensions with CEP or you're struggling making one.
 If you belong to the second groupe I can only urge you to get Davide Barranca's incredible book, courses and blog which are the most complete documentation you'll find out there:
 
