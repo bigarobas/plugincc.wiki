@@ -1,6 +1,4 @@
-# Mixed context in Adobe CC extensions with CEP
-I'm writing this note while working on a toolbox for building Adobe CC extensions with CEP which is available here: [https://github.com/bigarobas/plugincc](https://github.com/bigarobas/plugincc)
-## Introduction
+# Introduction
 If you're reading this, it probably means either that you've already made Adobe CC extensions with CEP or you're struggling making one.
 If you belong to the second groupe I can only urge you to get Davide Barranca's incredible book, courses and blog which are the most complete documentation you'll find out there:
 
@@ -17,7 +15,7 @@ And of course the CEP team github page:
 For the rest of you who already have a sens of what's going on I'm going to summarize what I mean by "Mixed context", the kind of problematic it brings and hopefully some solutions. I'm very interested in what more experienced developers especially in this niche field of Adobe CC extensions have to say about this.
 Let's begin.
 
-## Two contexts: so close, yet so far
+# Two contexts: so close, yet so far
 
 As you know building Adobe CC extensions with CEP requires communication between two core technical layers:
 1. the "panel" side: chromium and node in javascript (JS)
@@ -88,7 +86,7 @@ AS explained before the two way communication between those two contexts are dif
 
 What if it was possible to get closer to a unified context or at least make the split less visible and the communication easier and more harmonized ?
 
-## Mixed context script: Two-Face script
+# Mixed context script: Two-Face script
 
 Let's say that instead of having a set of files for each contexts (JS and JSX) we can have files (JSM, M for Mixed) that can be loaded and evaluated in both contexts. For the sake of example let's say we want to code a Debugger with a log and alert method which can of course be very handy in both context.
 
@@ -120,7 +118,7 @@ Debugger.prototype.alert(message) {
 
 To start dealing with this simple situation in a mixed context approach we first have to know in which context the code is evaluated and also making it easier to communicate between the "two sides" of this mixed context script.
 
-## JSXBridge: an easier ride between contexts
+# JSXBridge: an easier ride between contexts
 
 JSXBridge is a simple library that brings you multiple tools to handle mixed context scripts and ease mixed context communication. Creating an instance of JSXBridge for an object implements that object with some useful methods to:
 * figure out the context of the object
@@ -175,7 +173,7 @@ In this example we can see in action 2 helper methods brought by JSXBridge:
 
 Notice that only the context specific part of the code has to be written in a "safe scope" checked against the context in which that part of the code will be evaluated.
 
-## JSXBridge Call Model
+# JSXBridge Call Model
 
 Now that we've seen a simple example of a mixed context script let's have a more detailed view of the JSXBridge mixed context function call capabilities.
 The **_mirror()_** method we used in the previous example is actually a shortcode for the more complete method **_bridgeCall()_**.
@@ -228,7 +226,7 @@ This call path is resolved thanks to 3 arguments:
 This is a very basic example of a JS object trying to call a JSX object method. 
 Let's see what more we can do by giving a more in depth explanation of client and scope.
 
-### JSXBridge clients
+## JSXBridge clients
 
 Creating a new JSXBridge requires 2 parameters:
 
@@ -280,7 +278,7 @@ obj_jsx instance of ClassJSX, is in a file which is included only in JSX context
 
 obj_jsm instance of ClassJSM, is in a file which is included in both contexts therefore its JS instance will be registered by JSXBridge in JS context and its JSX instance will be registered by JSXBridge in JSX context. Both with the same "class_jsm" client id. This means that obj_jsm methods can be called from both contexts AND can be executed in both context.
 
-### JSXBridge scopes
+## JSXBridge scopes
 
 JSXBridge scopes will help us define in which context we want the method targeted by the JSXBridge call to be executed. 
 
@@ -340,7 +338,7 @@ Notice that all scopes are although defined as values of static variables of a J
 
 These scopes will also be very useful for our next subject: JSXBridge Event Model.
 
-## JSXBridge Event Model
+# JSXBridge Event Model
 
 As mentioned at the beginning of this note we don't have a symmetrical / harmonized communication API between our two contexts.
 
